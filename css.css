@@ -444,14 +444,121 @@ button:focus-visible {
 
 /* Admin Modal */
 .admin-content {
-  max-width: 700px;
+  max-width: 900px;
 }
 
 .admin-panel {
   padding: 2rem;
 }
 
-.admin-panel p {
-  margin-bottom: 1rem;
+.admin-toolbar {
+  margin-bottom: 1.5rem;
+}
+
+.add-product-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.admin-products-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-product-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: var(--b);
+  background: var(--bg);
+}
+
+.admin-product-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  filter: grayscale(1);
+  border: 2px solid var(--fg);
+}
+
+.admin-product-info h4 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.admin-product-info p {
+  margin: 0;
+  font-size: 0.85rem;
   color: var(--muted);
+}
+
+.admin-product-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.edit-btn, .delete-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.delete-btn {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.delete-btn:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Product Form */
+.product-form {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: var(--b);
+  background: var(--grid);
+}
+
+.product-form h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.product-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: var(--b);
+  resize: vertical;
+  font-family: inherit;
+}
+
+.product-form textarea:focus {
+  outline: 3px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.save-btn {
+  flex: 1;
+  padding: 0.85rem;
+  font-size: 1rem;
+}
+
+.cancel-btn {
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
 }

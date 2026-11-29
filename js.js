@@ -1,4 +1,4 @@
-const DB_URL = "https://hz123532-7e5b.restdb.io/rest/products";
+const DB_URL = "";
 const API_KEY = "";
 
 window.addEventListener("load", async () => {
@@ -138,6 +138,7 @@ function openAdminModal() {
   const modal = document.getElementById('admin-modal');
   if (modal) {
     modal.classList.add('open');
+    renderAdminProducts();
   }
 }
 
@@ -145,6 +146,143 @@ function closeAdminModal() {
   const modal = document.getElementById('admin-modal');
   if (modal) {
     modal.classList.remove('open');
+    hideForm();
+  }
+}
+
+function renderAdminProducts() {
+  const list = document.getElementById('admin-products-list');
+  if (!list) return;
+  
+  list.innerHTML = products.map(product => `
+    <div class="admin-product-item">
+      <img src="${product.img}" alt="${product.name}">
+      <div class="admin-product-info">
+        <h4>${product.name}</h4>
+        <p>$${product.price}</p>
+      </div>
+      <div class="admin-product-actions">
+        <button class="edit-btn" onclick="editProduct('${product._id}')">Edit</button>
+        <button class="delete-btn" onclick="deleteProduct('${product._id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showAddForm() {
+  document.getElementById('form-title').textContent = 'Add New Product';
+  document.getElementById('product-id').value = '';
+  document.getElementById('product-name').value = '';
+  document.getElementById('product-desc').value = '';
+  document.getElementById('product-img').value = '';
+  document.getElementById('product-price').value = '';
+  document.getElementById('product-form').style.display = 'block';
+  document.getElementById('admin-products-list').style.display = 'none';
+}
+
+function hideForm() {
+  document.getElementById('product-form').style.display = 'none';
+  document.getElementById('admin-products-list').style.display = 'grid';
+}
+
+function editProduct(id) {
+  const product = products.find(p => p._id === id);
+  if (!product) return;
+  
+  document.getElementById('form-title').textContent = 'Edit Product';
+  document.getElementById('product-id').value = product._id;
+  document.getElementById('product-name').value = product.name;
+  document.getElementById('product-desc').value = product.description;
+  document.getElementById('product-img').value = product.img;
+  document.getElementById('product-price').value = product.price;
+  
+  document.getElementById('product-form').style.display = 'block';
+  document.getElementById('admin-products-list').style.display = 'none';
+}
+
+async function saveProduct() {
+  const id = document.getElementById('product-id').value;
+  const name = document.getElementById('product-name').value;
+  const description = document.getElementById('product-desc').value;
+  const img = document.getElementById('product-img').value;
+  const price = parseFloat(document.getElementById('product-price').value);
+  
+  const productData = { name, description, img, price };
+  
+  try {
+    if (id) {
+      await updateProduct(id, productData);
+    } else {
+      await createProduct(productData);
+    }
+    
+    await getProducts();
+    renderProducts();
+    renderAdminProducts();
+    hideForm();
+  } catch (error) {
+    console.error('Error saving product:', error);
+    alert('Failed to save product');
+  }
+}
+
+async function createProduct(productData) {
+  const res = await fetch(DB_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-apikey': API_KEY,
+    },
+    body: JSON.stringify(productData),
+  });
+  
+  if (!res.ok) {
+    throw new Error('Failed to create product');
+  }
+  
+  return await res.json();
+}
+
+async function updateProduct(id, productData) {
+  const res = await fetch(`${DB_URL}/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-apikey': API_KEY,
+    },
+    body: JSON.stringify(productData),
+  });
+  
+  if (!res.ok) {
+    throw new Error('Failed to update product');
+  }
+  
+  return await res.json();
+}
+
+async function deleteProduct(id) {
+  if (!confirm('Are you sure you want to delete this product?')) {
+    return;
+  }
+  
+  try {
+    const res = await fetch(`${DB_URL}/${id}`, {
+      method: 'DELETE',
+      headers: {
+        'x-apikey': API_KEY,
+      },
+    });
+    
+    if (!res.ok) {
+      throw new Error('Failed to delete product');
+    }
+    
+    await getProducts();
+    renderProducts();
+    renderAdminProducts();
+  } catch (error) {
+    console.error('Error deleting product:', error);
+    alert('Failed to delete product');
   }
 }
 
@@ -208,7 +346,6 @@ async function getProducts() {
     });
     const data = await res.json();
     products = data;
-    console.log(data);
   } catch (error) {
     console.error("Error:", error);
   }

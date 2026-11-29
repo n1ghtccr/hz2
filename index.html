@@ -70,8 +70,38 @@
           <button class="close-btn" onclick="closeAdminModal()">×</button>
         </div>
         <div class="admin-panel">
-          <p>Admin functionality coming soon...</p>
-          <p>This will allow CRUD operations on products via RestDB API.</p>
+          <div class="admin-toolbar">
+            <button class="add-product-btn" onclick="showAddForm()">+ Add Product</button>
+          </div>
+          <div id="admin-products-list" class="admin-products-list"></div>
+          
+          <!-- Product Form -->
+          <div id="product-form" class="product-form" style="display: none;">
+            <h3 id="form-title">Add New Product</h3>
+            <form onsubmit="event.preventDefault(); saveProduct();">
+              <input type="hidden" id="product-id">
+              <div class="form-group">
+                <label for="product-name">Name</label>
+                <input type="text" id="product-name" required>
+              </div>
+              <div class="form-group">
+                <label for="product-desc">Description (HTML allowed)</label>
+                <textarea id="product-desc" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="product-img">Image URL</label>
+                <input type="text" id="product-img" required>
+              </div>
+              <div class="form-group">
+                <label for="product-price">Price</label>
+                <input type="number" id="product-price" step="0.01" min="0" required>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="save-btn">Save</button>
+                <button type="button" class="cancel-btn" onclick="hideForm()">Cancel</button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </div>
