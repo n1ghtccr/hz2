@@ -3,14 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hz2</title>
+    <title>Шоплесс</title>
     <link rel="stylesheet" href="css.css" />
   </head>
+  <header id="header">
+    <h1>Шоплесс</h1>
+    <button type="button" id="adminpage">Admin Page</button>
+    <button type="button" id="cart"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart preview-icon"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></button>
+  </header>
   <body>
-    <h1>Hello World!</h1>
-    <ul id="products">
-
-    </ul>
+    <div class="products" id="products"></div>
+    
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Your Cart</h2>
+          <button class="close-btn" onclick="closeCartModal()">×</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+          <p class="cart-total">Total: <span id="cart-total">$0.00</span></p>
+          <button class="checkout-btn" onclick="startCheckout()">Checkout</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+      <div class="modal-content checkout-content">
+        <div class="modal-header">
+          <h2>Checkout</h2>
+          <button class="close-btn" onclick="closeCheckoutModal()">×</button>
+        </div>
+        <div class="receipt">
+          <h3>Receipt</h3>
+          <div id="receipt-items" class="receipt-items"></div>
+          <p class="receipt-total">Total: <span id="receipt-total">$0.00</span></p>
+        </div>
+        <form class="payment-form" onsubmit="event.preventDefault(); completeOrder();">
+          <h3>Payment Details</h3>
+          <div class="form-group">
+            <label for="card-number">Card Number</label>
+            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="card-expiry">Expiry</label>
+              <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label for="card-cvv">CVV</label>
+              <input type="text" id="card-cvv" placeholder="123" maxlength="3">
+            </div>
+          </div>
+          <button type="submit" class="pay-btn">Pay Now</button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal">
+      <div class="modal-content admin-content">
+        <div class="modal-header">
+          <h2>Admin Panel</h2>
+          <button class="close-btn" onclick="closeAdminModal()">×</button>
+        </div>
+        <div class="admin-panel">
+          <p>Admin functionality coming soon...</p>
+          <p>This will allow CRUD operations on products via RestDB API.</p>
+        </div>
+      </div>
+    </div>
   </body>
   <script src="js.js" defer></script>
 </html>
